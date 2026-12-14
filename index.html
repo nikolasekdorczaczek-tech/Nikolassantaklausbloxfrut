@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikolassantaklausbloxfrut.com</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;color:white;
+ font-family:Arial,sans-serif;
+ background:radial-gradient(circle at 50% 20%,#40205f,#100d18 65%,#050509);
+ padding:25px 15px;
+}
+header{text-align:center;margin:25px 0}
+h1{color:#c58aff;font-size:27px}
+.panel{
+ max-width:480px;margin:auto;padding:25px;
+ background:#17121dcc;border:1px solid #7741a0;
+ border-radius:22px;box-shadow:0 0 30px #742bb455;
+}
+h2{color:#d7adff}
+.timer{text-align:center;font-size:55px;font-weight:bold;margin:25px 0;color:#d9b5ff}
+button{
+ border:0;border-radius:12px;padding:15px;
+ font-size:17px;font-weight:bold;cursor:pointer;
+}
+#start{width:100%;background:#20c75a;color:#061b0c}
+#start.stop{background:#e53949;color:white}
+.info{background:#292033;padding:15px;border-radius:12px;margin:12px 0}
+select,input{width:100%;padding:12px;border-radius:9px;border:0;margin:8px 0}
+.boss{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #51405f}
+small{color:#bdaacb}
+footer{text-align:center;color:#aaa;margin:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚔ NIKOLASSANTAKLAUSBLOXFRUT ⚔</h1>
+<p>Twój pomocnik do farmienia bossów</p>
+</header>
+
+<main class="panel">
+<h2>🔥 Panel farmienia</h2>
+
+<div class="info">
+Twoja nazwa:
+<input id="nickname" placeholder="Wpisz swój nick">
+</div>
+
+<div class="timer" id="timer">02:00:00</div>
+
+<button id="start" onclick="toggle()">▶ START</button>
+
+<p style="text-align:center"><small>Automatyczne zakończenie po 2 godzinach.</small></p>
+
+<div class="info">
+<h2>⚔ Ustawienia</h2>
+<label>Broń:</label>
+<select id="weapon">
+<option>Aktualnie wyposażony miecz</option>
+<option>Inny miecz</option>
+</select>
+<label>Styl walki:</label>
+<select>
+<option>Dobieraj ataki do sytuacji</option>
+<option>Używaj podstawowych ataków</option>
+</select>
+</div>
+
+<div class="info">
+<h2>👹 Lista bossów</h2>
+<div class="boss">Dough King <span>Boss</span></div>
+<div class="boss">Cake Prince <span>Boss</span></div>
+<div class="boss">rip_indra <span>Boss</span></div>
+<div class="boss">Longma <span>Boss</span></div>
+<div class="boss">Soul Reaper <span>Boss</span></div>
+</div>
+
+<div class="info">
+<h2>🎵 Muzyka</h2>
+<p>Wybierz legalne źródło muzyki:</p>
+<a href="https://www.youtube.com/" target="_blank" style="color:#d7adff">Otwórz YouTube</a>
+</div>
+
+<p style="text-align:center;color:#bdaacb">
+Powodzenia w farmieniu!
+</p>
+</main>
+
+<footer>Nikolassantaklausbloxfrut.com</footer>
+
+<script>
+let remaining=7200;
+let running=false;
+let interval=null;
+
+function display(){
+ let h=Math.floor(remaining/3600);
+ let m=Math.floor((remaining%3600)/60);
+ let s=remaining%60;
+ document.getElementById("timer").textContent=
+ [h,m,s].map(x=>String(x).padStart(2,"0")).join(":");
+}
+
+function toggle(){
+ const btn=document.getElementById("start");
+ if(!running){
+  if(remaining<=0) remaining=7200;
+  running=true;
+  btn.textContent="■ STOP";
+  btn.classList.add("stop");
+  interval=setInterval(()=>{
+   remaining--;
+   display();
+   if(remaining<=0) stop();
+  },1000);
+ }else{
+  stop();
+ }
+}
+
+function stop(){
+ running=false;
+ clearInterval(interval);
+ const btn=document.getElementById("start");
+ btn.textContent="▶ START";
+ btn.classList.remove("stop");
+}
+display();
+</script>
+
+</body>
+</html>
